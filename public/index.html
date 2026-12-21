@@ -10,6 +10,8 @@
   <span id="trial" hidden title="مدة تجربتك المجانية"></span>
   <button id="savecfg" title="يحفظ كل الإعدادات الآن حتى تبقى بعد إغلاق البرنامج">حفظ الإعدادات</button>
   <button id="checkupd" title="يفحص إذا فيه إصدار أحدث من البرنامج">تحديثات</button>
+  <button id="themebtn" title="الوضع الليلي/النهاري" aria-label="الوضع الليلي/النهاري">☾</button>
+  <button id="langbtn" title="العربية/English" aria-label="العربية/English">EN</button>
   <div id="link" role="status" hidden>البرنامج متوقف. شغّله من جديد.</div>
 </header>
 <main>
@@ -27,6 +29,7 @@
     <div id="pinbar" hidden><span>معروضة على الشاشة:</span><bdi></bdi><button>إزالة من الشاشة</button></div>
   </div>
   <aside>
+    <div class="asidegrip" title="اسحب لنقل اللوحة للجهة الثانية" aria-label="اسحب لنقل لوحة الإحصائيات"><b></b><b></b><b></b></div>
     <div id="cards"></div>
     <div class="acthead"><h2>الأكشن</h2><div class="seg" id="atabs" role="group" aria-label="نوع الأكشن"><button data-t="all">الكل</button><button data-t="money">الدعم</button><button data-t="social">التفاعل</button><button data-t="join">الدخول</button></div></div>
     <div id="acts" role="log" aria-label="الأكشن"></div>
@@ -103,7 +106,18 @@
     <label class="n"><span>إخفاء الرسالة بعد</span><input type="number" min="0" max="600" data-k="overlay.fadeSeconds"><em>ثانية (0 = تبقى)</em></label>
     <label class="sw"><input type="checkbox" data-k="overlay.logos"><span>شعار المنصة</span></label>
     <label class="sw"><input type="checkbox" data-k="overlay.avatars"><span>صور المستخدمين</span></label>
-    <label class="sw"><input type="checkbox" data-k="overlay.badges"><span>شارات المشرفين والمشتركين</span></label>
+    <details class="badgeset"><summary>الشارات</summary>
+      <label class="sw"><input type="checkbox" data-k="overlay.badges"><span>عرض الشارات</span></label>
+      <small>افصل كل نوع شارة على حدة</small>
+      <div class="bt">
+        <label class="sw"><input type="checkbox" data-k="overlay.badgeTypes.mod"><span>المشرفون</span></label>
+        <label class="sw"><input type="checkbox" data-k="overlay.badgeTypes.sub"><span>المشتركون</span></label>
+        <label class="sw"><input type="checkbox" data-k="overlay.badgeTypes.vip"><span>VIP</span></label>
+        <label class="sw"><input type="checkbox" data-k="overlay.badgeTypes.level"><span>المستوى والرتبة</span></label>
+        <label class="sw"><input type="checkbox" data-k="overlay.badgeTypes.verified"><span>موثّق</span></label>
+        <label class="sw"><input type="checkbox" data-k="overlay.badgeTypes.other"><span>غيرها</span></label>
+      </div>
+    </details>
     <label class="sw"><input type="checkbox" data-k="overlay.animate"><span>حركة عند ظهور الرسالة</span></label>
     <label class="sw"><input type="checkbox" data-k="overlay.outline"><span>ظل حول النص</span></label>
     <label class="sw"><input type="checkbox" data-k="emotes.sevenTv"><span>إيموتات 7TV و BTTV و FFZ</span></label>

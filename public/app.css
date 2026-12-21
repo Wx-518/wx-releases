@@ -101,3 +101,35 @@ body.gated header,body.gated main{filter:blur(3px)}
 body.checking header,body.checking main{visibility:hidden}
 .g-load{color:#9aa0c0;font-size:15px;animation:gpulse 1.3s ease-in-out infinite}
 @keyframes gpulse{50%{opacity:.45}}
+
+/* ===== نسخة 2.4: الثيم الفاتح، سحب اللوحة، فصل الشارات ===== */
+/* مقبض سحب لوحة الإحصائيات */
+.asidegrip{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 5px;cursor:grab;touch-action:none;border-block-end:1px solid var(--line)}
+.asidegrip:active{cursor:grabbing}
+.asidegrip b{inline-size:26px;block-size:3px;border-radius:2px;background:var(--line)}
+.asidegrip:hover b{background:var(--mute)}
+#live.dragging aside{opacity:.55}
+/* قلب جهة اللوحة */
+#live.flip{grid-template-columns:370px minmax(0,1fr)}
+#live.flip aside{order:1}#live.flip .feedwrap{order:2}
+/* فصل الشارات */
+.badgeset{border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.badgeset summary{cursor:pointer;font-weight:600}
+.badgeset .bt{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin-block-start:8px;padding-block-start:8px;border-block-start:1px solid var(--line)}
+
+/* ===== الثيم الفاتح (النهاري) ===== */
+body.light{--bg:#f4f5f9;--panel:#ffffff;--up:#eceef5;--line:#d8dbe6;--text:#1b1e2b;--mute:#5a6276;color-scheme:light}
+body.light input:not([type=checkbox],[type=range],[type=color]),body.light select,body.light textarea{background:#fff;border-color:#cfd3e0}
+body.light button{background:#eceef5}body.light button:hover{background:#dfe2ee}
+body.light .pri{background:#5b63ff;color:#fff}body.light .pri:hover{background:#4a52f0}
+body.light nav button{color:var(--mute)}body.light nav button[aria-current]{background:#e6e8f5;color:#1b1e2b}
+body.light a{color:#4a52f0}
+body.light .row:hover,body.light .row:focus-within{background:#eef0f7}
+body.light .row.money{background:#fff6e0}body.light .row .t2{color:#8a5d0a}body.light .val{color:#b5820f}
+body.light .why{background:#fde4ea;color:#a3234a}
+body.light .tools{background:#e3e6f0}body.light .tools button:hover{background:#d2d6e6}
+body.light #pinbar button{background:#d2d6e6}
+body.light .lanes i{opacity:.55}
+body.light #jump{background:#2c314a;color:#fff}
+body.light .row::before{box-shadow:0 0 0 3px var(--bg)}
+body.light #trial{color:#2c314a}
