@@ -1,0 +1,22 @@
+<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="WX">
+  <defs>
+    <linearGradient id="wx" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8f6dff"/><stop offset=".5" stop-color="#c05bff"/><stop offset="1" stop-color="#ff5479"/>
+    </linearGradient>
+    <filter id="halo" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="ring" cx=".5" cy=".5" r=".5">
+      <stop offset=".72" stop-color="#c05bff" stop-opacity="0"/><stop offset=".92" stop-color="#c05bff" stop-opacity=".55"/><stop offset="1" stop-color="#c05bff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="110" cy="110" r="96" fill="url(#ring)">
+    <animate attributeName="r" values="92;100;92" dur="3.2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".6;1;.6" dur="3.2s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="110" cy="110" r="78" fill="#15161c" stroke="url(#wx)" stroke-width="2.5" opacity=".9"/>
+  <g filter="url(#halo)" fill="none" stroke="url(#wx)" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M60 78 L74 142 L94 98 L110 142 L116 120"/>
+    <path d="M128 78 L170 142 M170 78 L128 142"/>
+  </g>
+</svg>

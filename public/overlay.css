@@ -1,0 +1,23 @@
+html,body{margin:0;block-size:100%;background:transparent;overflow:hidden}
+body{font-family:var(--font),"Segoe UI",Tahoma,sans-serif;font-size:var(--size,24px);color:var(--text,#fff);line-height:1.5}
+#list{position:absolute;inset:0;padding:.5em;display:flex;flex-direction:column;justify-content:flex-end;gap:.35em;box-sizing:border-box}
+body.top #list{justify-content:flex-start;flex-direction:column-reverse;justify-content:flex-end}
+.m{display:flex;gap:.45em;align-items:flex-start;max-inline-size:100%;box-sizing:border-box;flex:none;overflow-wrap:anywhere}
+.m .avatar{inline-size:1.7em;block-size:1.7em;font-size:.95em}
+.m .txt{min-inline-size:0}.m .name{font-weight:650;margin-inline-end:.4em}.m .logo,.m .badge{margin-inline-end:.28em}
+.bubble .m{align-self:flex-start;background:rgb(23 26 42/var(--op));border-radius:.35em 1em 1em 1em;padding:.32em .75em .38em .6em}
+[dir=rtl] .bubble .m{border-radius:1em .35em 1em 1em;padding:.32em .6em .38em .75em}
+.strip .m{background:rgb(23 26 42/var(--op));padding:.3em .7em;border-inline-start:.22em solid var(--p)}
+.strip #list{gap:.12em}
+.native .m.nat{display:block;background:rgb(15 16 22/var(--op));padding:.22em .6em;border-radius:.4em;inline-size:fit-content}.native #list{gap:.1em}
+.m.ev{background:rgb(66 45 8/max(var(--op),.55));color:#ffe9bd}.strip .m.ev{border-color:var(--gold)}
+.m.ev .ic{color:var(--gold);inline-size:1.1em;block-size:1.1em;fill:currentColor;vertical-align:-.2em;margin-inline-end:.3em}
+.m.ev .val{color:var(--gold);font-weight:650;margin-inline:.2em}.m.ev .gimg{block-size:1.8em;vertical-align:-.55em;margin-inline-start:.3em}
+.m[data-p=tiktok]{--p:var(--tiktok)}.m[data-p=twitch]{--p:var(--twitch)}.m[data-p=kick]{--p:var(--kick)}
+.plain .m,.outline .m,.outline .nr{text-shadow:0 0 .12em #000,0 .04em .12em #000,0 0 .3em rgb(0 0 0/.7)}
+.plain .m.ev{background:none}
+.m .avatar,.m .logo,.m .badge,.nr .pill,.nr .logo,.nr .badge,.nr .avatar{text-shadow:none}
+.anim .m.in{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(.6em)}}
+.m.out{opacity:0;transition:opacity .5s}
+@media (prefers-reduced-motion:reduce){.anim .m.in{animation:none}}
+.val{white-space:nowrap}

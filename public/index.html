@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WX Live Chat</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c314a'/%3E%3Cpath d='M8 5v6c0 6 8 5 8 11v5' stroke='%23ff5479' stroke-width='4' fill='none'/%3E%3Cpath d='M24 5v6c0 6-8 5-8 11v5' stroke='%2362dd4c' stroke-width='4' fill='none'/%3E%3C/svg%3E"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="native.css"><link rel="stylesheet" href="app.css"></head><body>
+<div id="updbar" hidden><span></span><button id="updbtn">تحديث الآن</button></div>
+<div id="gate" hidden></div>
+<header>
+  <h1>WX Live Chat</h1>
+  <nav aria-label="الصفحات"><button data-page="live">الشات</button><button data-page="filters">التصفية</button><button data-page="look">العرض في OBS</button><button data-page="accounts">الحسابات</button></nav>
+  <div id="link" role="status" hidden>البرنامج متوقف. شغّله من جديد.</div>
+</header>
+<main>
+<section id="live">
+  <div class="feedwrap">
+    <div class="bar">
+      <div class="seg" id="tabs" role="group" aria-label="عرض"><button data-t="all">الكل</button><button data-t="tiktok">تيك توك</button><button data-t="kick">كيك</button><button data-t="twitch">تويتش</button><button data-t="hidden">المحجوب <b id="hc">0</b></button></div>
+      <span class="grow"></span><button id="pop" class="pri">نافذة عائمة فوق اللعبة</button>
+      <button id="demo" aria-pressed="false">تشغيل التجربة</button><button id="clear">مسح الشات</button>
+    </div>
+    <div class="lanes" aria-hidden="true"><i class="t"></i><i class="k"></i><i class="w"></i></div>
+    <div id="feed" tabindex="0" role="log" aria-label="الشات المدموج"></div>
+    <button id="jump" hidden></button>
+    <div id="pinbar" hidden><span>معروضة على الشاشة:</span><bdi></bdi><button>إزالة من الشاشة</button></div>
+  </div>
+  <aside>
+    <div id="cards"></div>
+    <div class="acthead"><h2>الأكشن</h2><div class="seg" id="atabs" role="group" aria-label="نوع الأكشن"><button data-t="all">الكل</button><button data-t="money">الدعم</button><button data-t="social">التفاعل</button><button data-t="join">الدخول</button></div></div>
+    <div id="acts" role="log" aria-label="الأكشن"></div>
+  </aside>
+</section>
+
+<section id="filters" class="page" hidden>
+  <div class="col">
+    <h2>الكلمات والأشخاص</h2>
+    <label class="sw"><input type="checkbox" data-k="filters.enabled"><span>تشغيل التصفية</span></label>
+    <label class="f"><span>كلمات محظورة</span><small>كلمة أو عبارة في كل سطر. البرنامج يكشف التشكيل والتطويل وتكرار الحروف والحروف المفرّقة.</small><textarea rows="8" data-k="filters.words" data-list></textarea></label>
+    <div class="two">
+      <label class="f"><span>طريقة المطابقة</span><select data-k="filters.wordMode"><option value="word">الكلمة كاملة</option><option value="part">أي جزء من الكلمة</option></select></label>
+      <label class="f"><span>عند وجودها</span><select data-k="filters.wordAction"><option value="hide">إخفاء الرسالة</option><option value="mask">تغطية الكلمة بـ •••</option></select></label>
+    </div>
+    <label class="f"><span>مستخدمون محظورون</span><small>يوزر في كل سطر. لتحديد منصة اكتب مثل kick:name أو tiktok:name أو twitch:name. الحظر هنا في برنامجك فقط، وليس في المنصة.</small><textarea rows="5" dir="ltr" data-k="filters.users" data-list></textarea></label>
+    <label class="f"><span>من يظهر في الشات</span><select data-k="filters.audience"><option value="all">الجميع</option><option value="subs">المشتركون والمشرفون وVIP فقط</option></select></label>
+    <label class="sw"><input type="checkbox" data-k="filters.exemptStaff"><span>استثناء المشرفين وصاحب البث من التصفية</span></label>
+  </div>
+  <div class="col">
+    <h2>الإزعاج</h2>
+    <label class="sw"><input type="checkbox" data-k="filters.links"><span>إخفاء الروابط</span></label>
+    <label class="sw"><input type="checkbox" data-k="filters.phones"><span>إخفاء أرقام الجوال</span></label>
+    <label class="sw"><input type="checkbox" data-k="filters.commands"><span>إخفاء أوامر البوتات مثل ‎!points</span></label>
+    <label class="sw"><input type="checkbox" data-k="filters.bots"><span>إخفاء رسائل البوتات المعروفة</span></label>
+    <label class="n"><span>إخفاء الرسالة إذا تكررت 3 مرات خلال</span><input type="number" min="0" max="600" data-k="filters.dupSeconds"><em>ثانية</em></label>
+    <label class="n"><span>أقصى عدد رسائل للشخص</span><input type="number" min="0" max="100" data-k="filters.rateMax"><em>كل</em><input type="number" min="1" max="120" data-k="filters.rateWindow" aria-label="المدة بالثواني"><em>ثانية</em></label>
+    <label class="n"><span>أقصى عدد إيموجي</span><input type="number" min="0" max="200" data-k="filters.maxEmojis"></label>
+    <label class="n"><span>أقصى طول للرسالة</span><input type="number" min="0" max="2000" data-k="filters.maxLength"><em>حرف</em></label>
+    <p class="hint">اكتب 0 لإيقاف أي حد من هذي الحدود.</p>
+    <h2>حدود الأكشن</h2>
+    <label class="n"><span>إخفاء الهدايا الأقل من</span><input type="number" min="0" data-k="filters.minGiftValue"><em>عملة أو Kicks</em></label>
+    <label class="n"><span>إظهار اللايكات بعد</span><input type="number" min="1" data-k="filters.minLikes"><em>لايك من الشخص</em></label>
+    <label class="n"><span>أقصى عدد إشعارات دخول</span><input type="number" min="1" data-k="filters.joinsPerMinute"><em>في الدقيقة</em></label>
+  </div>
+  <div class="col">
+    <h2>وين يظهر كل نوع</h2>
+    <table id="matrix"><thead><tr><th></th><th scope="col">اللوحة</th><th scope="col">العائمة</th><th scope="col">شات OBS</th><th scope="col">التنبيهات</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<section id="look" class="page" hidden>
+  <div class="col">
+    <h2>روابط OBS</h2>
+    <p class="hint">في OBS اختر مصدر جديد من نوع Browser والصق الرابط. خلّ البرنامج شغال وقت البث.</p>
+    <div class="url"><span>الشات</span><code dir="ltr" id="u1"></code><button data-copy="u1">نسخ</button><small>المقاس المقترح 480 × 800</small></div>
+    <div class="url"><span>التنبيهات والرسالة المعروضة</span><code dir="ltr" id="u2"></code><button data-copy="u2">نسخ</button><small>المقاس المقترح 1920 × 1080</small></div>
+    <h2>النافذة العائمة</h2>
+    <p class="hint">اسحبها من الشريط العلوي وغيّر حجمها من الأطراف. تبقى فوق كل النوافذ. خلّ اللعبة على وضع Borderless أو Windowed، لأن Fullscreen الكامل يغطي أي نافذة.</p>
+    <label class="r"><span>حجم الخط</span><input type="range" min="11" max="40" data-k="popout.fontSize"><output></output></label>
+    <label class="r"><span>تعتيم الخلفية</span><input type="range" min="0" max="100" data-k="popout.opacity"><output></output></label>
+    <label class="sw"><input type="checkbox" data-k="popout.hideFromCapture"><span>إخفاؤها من تصوير الشاشة في البث</span></label>
+    <p class="hint">Ctrl+Shift+X: قفل النافذة حتى تمر ضغطات الماوس للعبة. Ctrl+Shift+Z: إظهار وإخفاء.</p>
+    <h2>التنبيهات</h2>
+    <label class="n"><span>مدة التنبيه</span><input type="number" min="2" max="30" data-k="alerts.seconds"><em>ثانية</em></label>
+    <label class="n"><span>تنبيه للهدايا من</span><input type="number" min="0" data-k="alerts.minValue"><em>عملة أو Kicks</em></label>
+    <label class="sw"><input type="checkbox" data-k="alerts.sound"><span>صوت مع التنبيه</span></label>
+    <div class="tests"><span>جرّب تنبيه:</span><button data-test="gift">هدية</button><button data-test="sub">اشتراك</button><button data-test="follow">متابعة</button><button data-test="raid">تحويل</button></div>
+  </div>
+  <div class="col">
+    <h2>شكل الشات</h2>
+    <label class="f"><span>اتجاه الشات في اللوحة والنافذة العائمة</span><select data-k="look.dir"><option value="ltr">من اليسار، مثل المنصات</option><option value="rtl">من اليمين</option></select></label>
+    <div class="two">
+      <label class="f"><span>النمط</span><select data-k="overlay.style"><option value="native">تصميم كل منصة الأصلي</option><option value="bubble">فقاعات</option><option value="strip">شريط بلون المنصة</option><option value="plain">نص بدون خلفية</option></select></label>
+      <label class="f"><span>الخط</span><select data-k="overlay.font"><option value="readex">Readex Pro</option><option value="cairo">Cairo</option><option value="changa">Changa</option></select></label>
+      <label class="f"><span>لون الأسماء</span><select data-k="overlay.nameColor"><option value="user">لون المستخدم</option><option value="platform">لون المنصة</option><option value="text">مثل النص</option></select></label>
+      <label class="f"><span>لون النص</span><input type="color" data-k="overlay.textColor"></label>
+      <label class="f"><span>المحاذاة</span><select data-k="overlay.align"><option value="right">يمين</option><option value="left">يسار</option></select></label>
+      <label class="f"><span>الرسالة الجديدة</span><select data-k="overlay.newest"><option value="bottom">تحت</option><option value="top">فوق</option></select></label>
+    </div>
+    <label class="r"><span>حجم الخط</span><input type="range" min="12" max="72" data-k="overlay.fontSize"><output></output></label>
+    <label class="r"><span>تعتيم الخلفية</span><input type="range" min="0" max="100" data-k="overlay.opacity"><output></output></label>
+    <label class="n"><span>عدد الرسائل المعروضة</span><input type="number" min="1" max="50" data-k="overlay.maxMessages"></label>
+    <label class="n"><span>إخفاء الرسالة بعد</span><input type="number" min="0" max="600" data-k="overlay.fadeSeconds"><em>ثانية (0 = تبقى)</em></label>
+    <label class="sw"><input type="checkbox" data-k="overlay.logos"><span>شعار المنصة</span></label>
+    <label class="sw"><input type="checkbox" data-k="overlay.avatars"><span>صور المستخدمين</span></label>
+    <label class="sw"><input type="checkbox" data-k="overlay.badges"><span>شارات المشرفين والمشتركين</span></label>
+    <label class="sw"><input type="checkbox" data-k="overlay.animate"><span>حركة عند ظهور الرسالة</span></label>
+    <label class="sw"><input type="checkbox" data-k="overlay.outline"><span>ظل حول النص</span></label>
+    <label class="sw"><input type="checkbox" data-k="emotes.sevenTv"><span>إيموتات 7TV و BTTV و FFZ</span></label>
+  </div>
+  <div class="col">
+    <h2>معاينة</h2>
+    <div class="prev"><iframe title="معاينة شات OBS" src="about:blank"></iframe></div>
+    <button id="demo2" aria-pressed="false">تشغيل التجربة</button>
+  </div>
+</section>
+
+<section id="accounts" class="page" hidden>
+  <div class="col acc" data-p="tiktok">
+    <h2><span class="lg"></span> تيك توك</h2>
+    <form><label class="f"><span>اليوزر</span><input dir="ltr" name="user" autocomplete="off" spellcheck="false" placeholder="@username"></label><div class="btns"><button class="pri">اتصال</button><button type="button" class="off">قطع الاتصال</button></div></form>
+    <p class="st" role="status"></p>
+    <p class="hint">لازم يكون بثك شغال. إذا ما بدأت، يتصل البرنامج تلقائياً أول ما تبدأ.</p>
+    <div class="note"><b>تعليقات بعض المشاهدين ما تظهر؟</b><p>تيك توك يفلتر التعليقات قبل ما توصل لأي برنامج، والفلتر شغال تلقائياً. لإيقافه من تطبيق تيك توك وقت البث: More ثم Settings ثم Comment settings ثم Filter comments، وأوقف الخيارات.</p></div>
+    <details><summary>مفتاح Euler Stream (اختياري)</summary><p class="hint">الاتصال بتيك توك يمر بخدمة Euler Stream ولها حد مجاني. إذا وصلت الحد، أنشئ مفتاحاً في eulerstream.com والصقه هنا. ينحفظ على جهازك.</p><label class="f"><span id="keyst">المفتاح</span><input type="password" dir="ltr" id="key" autocomplete="off"></label><button type="button" id="savekey">حفظ المفتاح</button></details>
+    <div class="logoset"></div>
+  </div>
+  <div class="col acc" data-p="kick">
+    <h2><span class="lg"></span> كيك</h2>
+    <form><label class="f"><span>اسم القناة</span><input dir="ltr" name="user" autocomplete="off" spellcheck="false" placeholder="channel"></label><div class="btns"><button class="pri">اتصال</button><button type="button" class="off">قطع الاتصال</button></div></form>
+    <p class="st" role="status"></p>
+    <details id="paste"><summary>إذا كيك رفض الاتصال</summary><ol><li>افتح <a id="klink" target="_blank" rel="noreferrer">صفحة بيانات قناتك</a></li><li>حدد كل النص وانسخه (Ctrl+A ثم Ctrl+C)</li><li>الصقه هنا ثم اضغط حفظ واتصال</li></ol><textarea rows="4" dir="ltr" id="pjson" aria-label="بيانات القناة"></textarea><button type="button" id="psave">حفظ واتصال</button></details>
+    <div class="logoset"></div>
+  </div>
+  <div class="col acc" data-p="twitch">
+    <h2><span class="lg"></span> تويتش</h2>
+    <form><label class="f"><span>اسم القناة</span><input dir="ltr" name="user" autocomplete="off" spellcheck="false" placeholder="channel"></label><div class="btns"><button class="pri">اتصال</button><button type="button" class="off">قطع الاتصال</button></div></form>
+    <p class="st" role="status"></p>
+    <div class="logoset"></div>
+  </div>
+  <div class="col"><h2>حساباتي</h2><div id="socials" class="socials"></div><p class="hint">تظهر للناس في البرنامج. تغيّرها أنت من صفحتك الخاصة في أي وقت.</p></div>
+  <div class="col"><h2>قبل ما تبدأ</h2>
+    <p>البرنامج يقرأ الشات العام فقط. ما يحتاج كلمة سر ولا تسجيل دخول، وما يقدر يكتب أو يحظر في حسابك.</p>
+    <p>كيك ما يرسل أسماء الداخلين ولا أسماء المتابعين الجدد في الشات العام. الدخول يظهر من تيك توك وتويتش، ومتابعات كيك تظهر كعدد. تويتش ما يرسل المتابعات في الشات العام.</p>
+    <p>الربط غير رسمي مع تيك توك وكيك. إذا غيّرت منصة نظامها ممكن يحتاج البرنامج تحديث.</p>
+  </div>
+</section>
+</main>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="gate.js"></script>
+<script type="module" src="app.js"></script></body></html>

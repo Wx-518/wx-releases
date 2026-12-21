@@ -1,0 +1,19 @@
+/* تصميم الشات كما يظهر في كل منصة. المقاسات بوحدة em حتى تكبر مع حجم الخط. */
+.nr{display:flex;gap:.55em;align-items:flex-start;color:#efeff1;min-inline-size:0}
+.nr .line{overflow-wrap:anywhere;min-inline-size:0}.nr .col{min-inline-size:0;flex:1}
+.nr .colon{color:#efeff1;white-space:pre}.nr .reply{display:block;color:#adadb8;font-size:.85em}
+.nr .ic{inline-size:1em;block-size:1em;fill:#ffc65c;vertical-align:-.12em;margin-inline-end:.3em}.nr .t2{color:#ffe3ac}.nr .val{color:#ffc65c;font-weight:700}.nr .gimg{block-size:1.8em;vertical-align:-.55em;margin-inline:.3em}
+/* تيك توك: صورة، ثم الشارات والاسم الرمادي، والرسالة تحته */
+.nr.tiktok{font-family:"TikTok Sans","Segoe UI","Readex Pro",Arial,sans-serif;font-size:1em}
+.nr.tiktok .av{position:relative;flex:none;margin-block-start:.1em}.nr.tiktok .avatar{inline-size:1.9em;block-size:1.9em;font-size:.95em}.nr.tiktok .av .logo{position:absolute;inset-block-end:-.35em;inset-inline-end:-.4em;font-size:.62em;box-shadow:0 0 0 .14em rgb(15 16 22/.85)}
+.nr.tiktok .head{display:flex;flex-wrap:wrap;align-items:center;gap:.1em .28em;line-height:1.35;font-size:.9em}
+.nr.tiktok .nm{color:rgb(255 255 255/.72);font-weight:600}.nr.tiktok .line{line-height:1.38;color:#fff}
+.pill{display:inline-flex;align-items:center;gap:.18em;block-size:1.32em;padding-inline:.25em .35em;border-radius:.28em;color:#fff;background:#7a7f99;font-size:.82em;line-height:1;flex:none;direction:ltr}
+.pill img{block-size:1.1em;inline-size:auto}.pill svg{block-size:.85em;inline-size:.85em;fill:currentColor}.pill b{font-weight:700;font-size:.92em}
+/* كيك وتويتش: الشارات ثم الاسم الملون ثم نقطتين والرسالة في نفس السطر */
+.nr.kick,.nr.twitch{font-family:Inter,"Segoe UI","Readex Pro",Arial,sans-serif}
+.nr.kick .line{line-height:1.6;color:#fff}.nr.twitch .line{line-height:1.55}
+.nr.kick .nm,.nr.twitch .nm{font-weight:700}
+.nr.kick .badge,.nr.twitch .badge{inline-size:1.2em;block-size:1.2em;margin-inline-end:.28em;border-radius:.2em;vertical-align:-.24em}
+.nr.kick .logo,.nr.twitch .logo{font-size:.92em;margin-inline-end:.35em}
+.nr.kick .emote,.nr.twitch .emote{block-size:2em;vertical-align:-.62em}

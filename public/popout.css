@@ -1,0 +1,15 @@
+html,body{margin:0;block-size:100%;background:transparent;overflow:hidden;user-select:none}
+body{font:400 15px/1.5 "Readex Pro","Segoe UI",sans-serif;color:#fff}
+#box{position:absolute;inset:0;display:flex;flex-direction:column;background:rgb(15 16 22/var(--op,.6));border-radius:8px;overflow:hidden}
+#head{display:flex;align-items:center;gap:4px;padding:4px 8px;background:#262a3f;flex:none;font-size:12px}
+#grip{flex:1;-webkit-app-region:drag;cursor:move;padding:3px 0;font-weight:600;overflow:hidden;white-space:nowrap}#v{color:#a4abc8;white-space:nowrap}
+#head button,#jump{font:inherit;color:#fff;background:#3a4061;border:0;border-radius:5px;padding:3px 8px;cursor:pointer}#head button:hover{background:#525a86}#op{inline-size:60px;accent-color:#8092ff}
+#list{flex:1;overflow-y:auto;padding:4px 8px 8px;font-size:var(--size,15px);scrollbar-width:thin;scrollbar-color:#525a86 transparent;text-shadow:0 0 3px #000,0 1px 2px #000}
+#list .pill,#list .logo,#list .badge,#list .avatar{text-shadow:none}
+.it{padding:.2em 0}.it.money{background:rgb(90 64 12/.55);border-radius:.4em;padding:.25em .4em}
+#jump{position:absolute;inset-block-end:10px;inset-inline-start:50%;transform:translateX(50%);background:#e9ebf8;color:#191c2c;font-size:12px}
+.locked #head{display:none}.locked #list{overflow:hidden}.locked .rs{display:none}
+#hint{position:absolute;inset:auto 8px 8px;background:#e9ebf8;color:#191c2c;border-radius:6px;padding:6px 10px;font-size:12px}
+.rs{position:absolute;z-index:5}.rs[data-e=n],.rs[data-e=s]{left:10px;right:10px;height:5px;cursor:ns-resize}.rs[data-e=e],.rs[data-e=w]{top:10px;bottom:10px;width:5px;cursor:ew-resize}
+.rs[data-e=n]{top:0}.rs[data-e=s]{bottom:0}.rs[data-e=e]{right:0}.rs[data-e=w]{left:0}
+.rs[data-e=ne],.rs[data-e=nw],.rs[data-e=se],.rs[data-e=sw]{width:12px;height:12px}.rs[data-e=ne]{top:0;right:0;cursor:nesw-resize}.rs[data-e=nw]{top:0;left:0;cursor:nwse-resize}.rs[data-e=se]{bottom:0;right:0;cursor:nwse-resize}.rs[data-e=sw]{bottom:0;left:0;cursor:nesw-resize}
