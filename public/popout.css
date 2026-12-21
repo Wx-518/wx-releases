@@ -13,3 +13,14 @@ body{font:400 15px/1.5 "Readex Pro","Segoe UI",sans-serif;color:#fff}
 .rs{position:absolute;z-index:5}.rs[data-e=n],.rs[data-e=s]{left:10px;right:10px;height:5px;cursor:ns-resize}.rs[data-e=e],.rs[data-e=w]{top:10px;bottom:10px;width:5px;cursor:ew-resize}
 .rs[data-e=n]{top:0}.rs[data-e=s]{bottom:0}.rs[data-e=e]{right:0}.rs[data-e=w]{left:0}
 .rs[data-e=ne],.rs[data-e=nw],.rs[data-e=se],.rs[data-e=sw]{width:12px;height:12px}.rs[data-e=ne]{top:0;right:0;cursor:nesw-resize}.rs[data-e=nw]{top:0;left:0;cursor:nwse-resize}.rs[data-e=se]{bottom:0;right:0;cursor:nwse-resize}.rs[data-e=sw]{bottom:0;left:0;cursor:nesw-resize}
+
+/* شريط مشاهدي المنصات داخل النافذة العائمة */
+#stats{display:flex;gap:6px;padding:4px 6px;flex-wrap:wrap;justify-content:center;background:rgba(10,12,20,calc(var(--op,.6)*.9));flex:none}
+#stats:empty{display:none}
+.sc{display:inline-flex;align-items:center;gap:4px;font-size:12px;color:#fff;background:rgba(255,255,255,.1);border-radius:7px;padding:2px 7px;line-height:1.3}
+.sc .logo{font-size:14px}
+.sc b{font-weight:700}
+.sc em{font-style:normal;opacity:.85;font-size:11px}
+.sc .d{inline-size:6px;block-size:6px;border-radius:50%;background:#7a7f95;flex:none}
+.sc.live .d{background:#7be3b0;box-shadow:0 0 5px #7be3b0}
+.sc.off{opacity:.5}
