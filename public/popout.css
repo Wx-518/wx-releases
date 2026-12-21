@@ -8,7 +8,10 @@ body{font:400 15px/1.5 "Readex Pro","Segoe UI",sans-serif;color:#fff}
 #list .pill,#list .logo,#list .badge,#list .avatar{text-shadow:none}
 .it{padding:.2em 0}.it.money{background:rgb(90 64 12/.55);border-radius:.4em;padding:.25em .4em}
 #jump{position:absolute;inset-block-end:10px;inset-inline-start:50%;transform:translateX(50%);background:#e9ebf8;color:#191c2c;font-size:12px}
-.locked #head{display:none}.locked #list{overflow:hidden}.locked .rs{display:none}
+#lock{background:#2f9e5b}#lock:hover{background:#38b86a}
+#x{background:#b5433f}#x:hover{background:#cc4e49}
+.locked #head{display:flex;background:transparent;padding:2px 4px;pointer-events:none}.locked #head>*{display:none}.locked #head #lock{display:inline-block;background:#d64545}
+.locked #list{overflow:hidden}.locked .rs{display:none}
 #hint{position:absolute;inset:auto 8px 8px;background:#e9ebf8;color:#191c2c;border-radius:6px;padding:6px 10px;font-size:12px}
 .rs{position:absolute;z-index:5}.rs[data-e=n],.rs[data-e=s]{left:10px;right:10px;height:5px;cursor:ns-resize}.rs[data-e=e],.rs[data-e=w]{top:10px;bottom:10px;width:5px;cursor:ew-resize}
 .rs[data-e=n]{top:0}.rs[data-e=s]{bottom:0}.rs[data-e=e]{right:0}.rs[data-e=w]{left:0}
