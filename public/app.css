@@ -141,3 +141,14 @@ body.light .act.money{background:#fff6e0}
 body.light .error{background:#ffe0da;color:#8a2a1a}
 body.light #trial.warn{background:#fde4ea;color:#a3234a}
 body.light #trial.ok{background:#e2f6ec;color:#1f7a4d}
+.ver{color:var(--mute);font-size:11px;font-weight:600;align-self:flex-end;margin-block-end:3px}
+body.light .ver{color:#8a90a6}
+/* الثيم الفاتح: نص الشات في اللوحة داكن (تصميم المنصات أبيض لأنه مخصص لـOBS الداكن) */
+body.light .nr{color:#1b1e2b}
+body.light .nr .colon{color:#1b1e2b}
+body.light .nr.tiktok .line,body.light .nr.kick .line,body.light .nr.twitch .line{color:#1b1e2b}
+body.light .nr.tiktok .nm{color:rgba(20,22,30,.72)}
+body.light .nr .reply{color:#6a7086}
+body.light .act .d,body.light .act{color:#1b1e2b}
+body.light .row .t2{color:#8a5d0a}
+body.light .act.money .d{color:#8a5d0a}
