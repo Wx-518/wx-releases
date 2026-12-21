@@ -81,3 +81,23 @@ body.hasupd header{margin-block-start:40px}
 .g-msg{color:#ffb3a7;font-size:13px;min-height:16px}.g-bad{color:#ffb3a7}
 .g-foot{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;color:#8990b5;font-size:13px}.g-foot a{color:#c7cdf0;text-decoration:none}
 body.gated header,body.gated main{filter:blur(3px)}
+
+/* ===== نسخة 2.3: الشعار، التجربة، أزرار الرأس، شريط المشاهدين، شاشة التحقق ===== */
+.brand{display:flex;align-items:center;gap:10px}
+.wxlogo{height:26px;width:auto;display:block}
+#trial{font-size:13px;font-weight:600;color:#cfd4ef;background:var(--up);border-radius:20px;padding:4px 12px}
+#trial.warn{background:#4a2a35;color:#ffc2cc}#trial.ok{background:#1e3a2b;color:#8fe9bf}
+#savecfg,#checkupd{font-size:13px;background:var(--up);color:var(--mute)}
+#savecfg:hover,#checkupd:hover{color:var(--text)}
+#statstog{background:var(--panel);color:var(--mute);font-size:13px}
+#statstog[aria-expanded=true]{background:var(--up);color:var(--text)}
+#statsbar{display:flex;gap:10px;padding:8px 20px;flex-wrap:wrap;background:var(--panel);border-block-end:1px solid var(--line)}
+.schip{display:inline-flex;align-items:center;gap:7px;background:var(--up);border-radius:9px;padding:5px 11px;font-size:14px}
+.schip .logo{font-size:16px}.schip b{font-weight:700}
+.schip em{color:var(--mute);font-style:normal;font-size:13px}
+.schip .sd{inline-size:8px;block-size:8px;border-radius:50%;background:#6b7190;flex:none}
+.schip.live .sd{background:#7be3b0;box-shadow:0 0 6px #7be3b0}
+.schip.off{opacity:.6}
+body.checking header,body.checking main{visibility:hidden}
+.g-load{color:#9aa0c0;font-size:15px;animation:gpulse 1.3s ease-in-out infinite}
+@keyframes gpulse{50%{opacity:.45}}

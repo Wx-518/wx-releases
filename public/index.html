@@ -1,11 +1,15 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WX Live Chat</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c314a'/%3E%3Cpath d='M8 5v6c0 6 8 5 8 11v5' stroke='%23ff5479' stroke-width='4' fill='none'/%3E%3Cpath d='M24 5v6c0 6-8 5-8 11v5' stroke='%2362dd4c' stroke-width='4' fill='none'/%3E%3C/svg%3E"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="native.css"><link rel="stylesheet" href="app.css"></head><body>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232c314a'/%3E%3Cpath d='M8 5v6c0 6 8 5 8 11v5' stroke='%23ff5479' stroke-width='4' fill='none'/%3E%3Cpath d='M24 5v6c0 6-8 5-8 11v5' stroke='%2362dd4c' stroke-width='4' fill='none'/%3E%3C/svg%3E"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="native.css"><link rel="stylesheet" href="app.css"></head><body class="checking">
 <div id="updbar" hidden><span></span><button id="updbtn">تحديث الآن</button></div>
 <div id="gate" hidden></div>
 <header>
-  <h1>WX Live Chat</h1>
-  <nav aria-label="الصفحات"><button data-page="live">الشات</button><button data-page="filters">التصفية</button><button data-page="look">العرض في OBS</button><button data-page="accounts">الحسابات</button></nav>
+  <span class="brand"><img src="logo.svg" alt="WX" class="wxlogo"><h1>WX Live Chat</h1></span>
+  <nav aria-label="الصفحات"><button data-page="live" title="الشات المدموج والأكشن">الشات</button><button data-page="filters" title="إخفاء الكلمات والروابط والأرقام والمستخدمين">التصفية</button><button data-page="look" title="روابط OBS وشكل الشات والنافذة العائمة">العرض في OBS</button><button data-page="accounts" title="ربط تيك توك وكيك وتويتش وحساباتك">الحسابات</button></nav>
+  <span class="grow"></span>
+  <span id="trial" hidden title="مدة تجربتك المجانية"></span>
+  <button id="savecfg" title="يحفظ كل الإعدادات الآن حتى تبقى بعد إغلاق البرنامج">حفظ الإعدادات</button>
+  <button id="checkupd" title="يفحص إذا فيه إصدار أحدث من البرنامج">تحديثات</button>
   <div id="link" role="status" hidden>البرنامج متوقف. شغّله من جديد.</div>
 </header>
 <main>
@@ -13,9 +17,10 @@
   <div class="feedwrap">
     <div class="bar">
       <div class="seg" id="tabs" role="group" aria-label="عرض"><button data-t="all">الكل</button><button data-t="tiktok">تيك توك</button><button data-t="kick">كيك</button><button data-t="twitch">تويتش</button><button data-t="hidden">المحجوب <b id="hc">0</b></button></div>
-      <span class="grow"></span><button id="pop" class="pri">نافذة عائمة فوق اللعبة</button>
+      <button id="statstog" title="شريط المشاهدين لكل منصة" aria-expanded="false">▲ المشاهدين</button><span class="grow"></span><button id="pop" class="pri" title="نافذة شفافة تطفو فوق اللعبة لمتابعة الشات أثناء اللعب">نافذة عائمة فوق اللعبة</button>
       <button id="demo" aria-pressed="false">تشغيل التجربة</button><button id="clear">مسح الشات</button>
     </div>
+    <div id="statsbar" hidden role="status" aria-label="مشاهدو المنصات"></div>
     <div class="lanes" aria-hidden="true"><i class="t"></i><i class="k"></i><i class="w"></i></div>
     <div id="feed" tabindex="0" role="log" aria-label="الشات المدموج"></div>
     <button id="jump" hidden></button>
@@ -59,7 +64,7 @@
   </div>
   <div class="col">
     <h2>وين يظهر كل نوع</h2>
-    <table id="matrix"><thead><tr><th></th><th scope="col">اللوحة</th><th scope="col">العائمة</th><th scope="col">شات OBS</th><th scope="col">التنبيهات</th></tr></thead><tbody></tbody></table>
+    <table id="matrix"><thead><tr><th></th><th scope="col" title="شاشة البرنامج الرئيسية">في البرنامج</th><th scope="col" title="النافذة الشفافة فوق اللعبة">نافذة اللعب</th><th scope="col" title="مصدر المتصفح داخل OBS">شات OBS</th><th scope="col" title="تنبيهات OBS المنبثقة">التنبيهات</th></tr></thead><tbody></tbody></table>
   </div>
 </section>
 
@@ -69,7 +74,7 @@
     <p class="hint">في OBS اختر مصدر جديد من نوع Browser والصق الرابط. خلّ البرنامج شغال وقت البث.</p>
     <div class="url"><span>الشات</span><code dir="ltr" id="u1"></code><button data-copy="u1">نسخ</button><small>المقاس المقترح 480 × 800</small></div>
     <div class="url"><span>التنبيهات والرسالة المعروضة</span><code dir="ltr" id="u2"></code><button data-copy="u2">نسخ</button><small>المقاس المقترح 1920 × 1080</small></div>
-    <h2>النافذة العائمة</h2>
+    <h2>نافذة اللعب (تطفو فوق اللعبة)</h2>
     <p class="hint">اسحبها من الشريط العلوي وغيّر حجمها من الأطراف. تبقى فوق كل النوافذ. خلّ اللعبة على وضع Borderless أو Windowed، لأن Fullscreen الكامل يغطي أي نافذة.</p>
     <label class="r"><span>حجم الخط</span><input type="range" min="11" max="40" data-k="popout.fontSize"><output></output></label>
     <label class="r"><span>تعتيم الخلفية</span><input type="range" min="0" max="100" data-k="popout.opacity"><output></output></label>
@@ -83,7 +88,7 @@
   </div>
   <div class="col">
     <h2>شكل الشات</h2>
-    <label class="f"><span>اتجاه الشات في اللوحة والنافذة العائمة</span><select data-k="look.dir"><option value="ltr">من اليسار، مثل المنصات</option><option value="rtl">من اليمين</option></select></label>
+    <label class="f"><span>اتجاه الشات في البرنامج ونافذة اللعب</span><select data-k="look.dir"><option value="ltr">من اليسار، مثل المنصات</option><option value="rtl">من اليمين</option></select></label>
     <div class="two">
       <label class="f"><span>النمط</span><select data-k="overlay.style"><option value="native">تصميم كل منصة الأصلي</option><option value="bubble">فقاعات</option><option value="strip">شريط بلون المنصة</option><option value="plain">نص بدون خلفية</option></select></label>
       <label class="f"><span>الخط</span><select data-k="overlay.font"><option value="readex">Readex Pro</option><option value="cairo">Cairo</option><option value="changa">Changa</option></select></label>
@@ -133,7 +138,7 @@
     <p class="st" role="status"></p>
     <div class="logoset"></div>
   </div>
-  <div class="col"><h2>حساباتي</h2><div id="socials" class="socials"></div><p class="hint">تظهر للناس في البرنامج. تغيّرها أنت من صفحتك الخاصة في أي وقت.</p></div>
+  <div class="col"><h2>حساباتي</h2><div id="socials" class="socials"></div></div>
   <div class="col"><h2>قبل ما تبدأ</h2>
     <p>البرنامج يقرأ الشات العام فقط. ما يحتاج كلمة سر ولا تسجيل دخول، وما يقدر يكتب أو يحظر في حسابك.</p>
     <p>كيك ما يرسل أسماء الداخلين ولا أسماء المتابعين الجدد في الشات العام. الدخول يظهر من تيك توك وتويتش، ومتابعات كيك تظهر كعدد. تويتش ما يرسل المتابعات في الشات العام.</p>
