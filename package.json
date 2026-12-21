@@ -57,7 +57,8 @@
       {
         "provider": "github",
         "owner": "Wx-518",
-        "repo": "wx-releases"
+        "repo": "wx-releases",
+        "releaseType": "release"
       }
     ]
   }
