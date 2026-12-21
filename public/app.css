@@ -133,3 +133,11 @@ body.light .lanes i{opacity:.55}
 body.light #jump{background:#2c314a;color:#fff}
 body.light .row::before{box-shadow:0 0 0 3px var(--bg)}
 body.light #trial{color:#2c314a}
+/* إصلاحات إضافية للثيم الفاتح: العناصر ذات الخلفية الغامقة الثابتة */
+body.light .note{background:#fbf3df;color:#5a4a1a}
+body.light .url code{background:#f2f4fa;border-color:#cfd3e0;color:#1b1e2b}
+body.light .sw input,body.light #matrix input{background:#c3c8da}
+body.light .act.money{background:#fff6e0}
+body.light .error{background:#ffe0da;color:#8a2a1a}
+body.light #trial.warn{background:#fde4ea;color:#a3234a}
+body.light #trial.ok{background:#e2f6ec;color:#1f7a4d}
