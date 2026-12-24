@@ -152,3 +152,16 @@ body.light .nr .reply{color:#6a7086}
 body.light .act .d,body.light .act{color:#1b1e2b}
 body.light .row .t2{color:#8a5d0a}
 body.light .act.money .d{color:#8a5d0a}
+
+/* صندوق حالة الاشتراك في تبويب الحسابات */
+#subbox{border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+#subbox h2{margin:0}
+#subbox .sub-st{font-size:15px;font-weight:700;padding:4px 12px;border-radius:20px;background:var(--up);color:#cfd4ef}
+#subbox .sub-st.ok{background:#1e3a2b;color:#8fe9bf}
+#subbox .sub-st.warn{background:#4a2a35;color:#ffc2cc}
+#subbox .sub-st.bad{background:#4a2330;color:#ffc2cc}
+#subbox .sub-rem{margin:0;color:var(--muted);font-size:14px}
+#subbox .g-buy{margin-block-start:4px}
+body.light #subbox .sub-st{color:#2c314a}
+body.light #subbox .sub-st.ok{background:#e2f6ec;color:#1f7a4d}
+body.light #subbox .sub-st.bad{background:#fde4ea;color:#a3234a}
