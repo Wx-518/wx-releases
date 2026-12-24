@@ -7,9 +7,9 @@
 @font-face{font-family:"Inter";src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
 :root{--tiktok:#ff5479;--kick:#62dd4c;--twitch:#a673ff;--gold:#ffc65c}
 .logo{display:inline-grid;place-items:center;inline-size:1.25em;block-size:1.25em;border-radius:.32em;font:700 .85em/1 "Readex Pro",sans-serif;flex:none;vertical-align:-.2em;overflow:hidden;white-space:nowrap;letter-spacing:-.04em}
-.logo.tiktok{background:var(--tiktok);color:#2a0510}.logo.kick{background:var(--kick);color:#08240a}.logo.twitch{background:var(--twitch);color:#1c0640}
+.logo.tiktok,.logo.kick,.logo.twitch{background:none}
 .logo b{font-size:.9em}.logo.twitch b{font-size:.74em}.logo img{inline-size:100%;block-size:100%;object-fit:contain}.logo:has(img){background:none}
-.logo svg{inline-size:.82em;block-size:.82em;fill:currentColor}
+.logo svg{inline-size:100%;block-size:100%;display:block}
 .badge{display:inline-grid;place-items:center;inline-size:1.15em;block-size:1.15em;border-radius:.28em;vertical-align:-.22em;flex:none;color:#fff;background:#5b6285}
 .badge svg{inline-size:.8em;block-size:.8em;fill:currentColor}.badge img{inline-size:100%;block-size:100%;object-fit:contain}.badge.img{background:none}
 .badge.owner{background:#d8413f}.badge.mod{background:#2f7df0}.badge.sub{background:#8a5cf0}.badge.vip{background:#d944a8}.badge.verified{background:#1793c9}.badge.gifter{background:#c07a12}.badge.og{background:#0f8f86}.badge.friend{background:#d45b32}
