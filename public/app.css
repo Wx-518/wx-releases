@@ -165,3 +165,23 @@ body.light .act.money .d{color:#8a5d0a}
 body.light #subbox .sub-st{color:#2c314a}
 body.light #subbox .sub-st.ok{background:#e2f6ec;color:#1f7a4d}
 body.light #subbox .sub-st.bad{background:#fde4ea;color:#a3234a}
+
+/* #2 الثيم النهاري: مفتاح التبديل ON بأزرق فاتح واضح */
+body.light .sw input:checked,body.light #matrix input:checked{background:#5b8cff}
+/* #5 اسم المستخدم القابل للضغط → بروفايله */
+.nm.clickable{cursor:pointer}
+.nm.clickable:hover{text-decoration:underline}
+/* #4 معاينة الإيموت/الملصق المكبّرة عند مرور الماوس */
+.emote-preview{position:fixed;z-index:9999;display:none;pointer-events:none;background:var(--panel,#1a1b23);border:1px solid var(--line,#2a2c38);border-radius:12px;padding:8px;box-shadow:0 18px 50px -12px rgba(0,0,0,.7);text-align:center}
+.emote-preview img{display:block;inline-size:112px;block-size:112px;object-fit:contain;margin:0 auto}
+.emote-preview .cap{display:block;margin-block-start:4px;font-size:12px;color:var(--mute,#9d99bd);max-inline-size:150px;word-break:break-word}
+
+/* #1 صفحة «ما الجديد» بعد التحديث */
+.cl-overlay{position:fixed;inset:0;z-index:1000;background:rgba(5,6,12,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:20px}
+.cl-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;max-inline-size:440px;inline-size:100%;padding:22px 24px;box-shadow:0 40px 100px -30px rgba(0,0,0,.8)}
+.cl-h{font-size:19px;font-weight:800;margin-block-end:14px}
+.cl-list{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:10px}
+.cl-list li{position:relative;padding-inline-start:22px;font-size:14px;line-height:1.6;color:var(--text)}
+.cl-list li::before{content:"✦";position:absolute;inset-inline-start:0;color:#5b8cff}
+.cl-ok{inline-size:100%;padding:11px;border-radius:12px;font-weight:700;font-size:15px}
+body.light .cl-overlay{background:rgba(20,24,40,.45)}

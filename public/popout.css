@@ -27,3 +27,12 @@ body{font:400 15px/1.5 "Readex Pro","Segoe UI",sans-serif;color:#fff}
 .sc .d{inline-size:6px;block-size:6px;border-radius:50%;background:#7a7f95;flex:none}
 .sc.live .d{background:#7be3b0;box-shadow:0 0 5px #7be3b0}
 .sc.off{opacity:.5}
+
+/* #4 معاينة الإيموت المكبّرة + #5 اسم قابل للضغط */
+.nm.clickable{cursor:pointer}.nm.clickable:hover{text-decoration:underline}
+.emote-preview{position:fixed;z-index:9999;display:none;pointer-events:none;background:rgba(15,16,22,.96);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px;box-shadow:0 18px 50px -12px rgba(0,0,0,.8);text-align:center}
+.emote-preview img{display:block;inline-size:104px;block-size:104px;object-fit:contain;margin:0 auto}
+.emote-preview .cap{display:block;margin-block-start:4px;font-size:12px;color:#cfc9ea;max-inline-size:140px;word-break:break-word}
+
+/* #3 زر إخفاء من تصوير الشاشة (جنب القفل) — مفعّل = مخفي */
+#cap.on{background:#ff6a6a;color:#2a0b0b;border-color:#ff6a6a}
