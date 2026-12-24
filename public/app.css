@@ -185,3 +185,9 @@ body.light .sw input:checked,body.light #matrix input:checked{background:#5b8cff
 .cl-list li::before{content:"✦";position:absolute;inset-inline-start:0;color:#5b8cff}
 .cl-ok{inline-size:100%;padding:11px;border-radius:12px;font-weight:700;font-size:15px}
 body.light .cl-overlay{background:rgba(20,24,40,.45)}
+
+/* شريط فك قفل النافذة العائمة (يظهر في الواجهة الرئيسية عند القفل) */
+.lockbar{position:fixed;inset-block-start:0;inset-inline:0;z-index:60;background:linear-gradient(90deg,#d64545,#ff7d6e);color:#fff;display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 16px;font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.lockbar[hidden]{display:none}
+.lockbar button{background:#fff;color:#8a1f1f;border:0;border-radius:8px;padding:6px 18px;font-weight:700;cursor:pointer}
+.lockbar button:hover{background:#ffe8e3}
