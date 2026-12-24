@@ -28,7 +28,7 @@ main{flex:1;min-block-size:0;display:flex}main>section{flex:1;min-inline-size:0}
 .row:hover,.row:focus-within{background:var(--panel)}
 .row .main{flex:1;min-inline-size:0;font-size:15px}
 .row time{color:var(--mute);font-size:12px;flex:none;margin-block-start:4px}
-.row .tools{position:absolute;inset-inline-end:6px;inset-block-start:2px;display:flex;gap:2px;background:var(--up);border-radius:8px;opacity:0;pointer-events:none}
+.row .tools{position:absolute;inset-inline-end:6px;inset-block-start:-11px;display:flex;gap:2px;background:var(--up);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.5);opacity:0;pointer-events:none;z-index:6}
 .row:hover .tools,.row:focus-within .tools{opacity:1;pointer-events:auto}
 .tools button{background:none;padding:3px 9px;font-size:13px;display:flex;align-items:center;gap:5px}.tools button:hover{background:#454c72}.tools svg{inline-size:13px;block-size:13px;fill:currentColor}
 .why{display:inline-block;background:#4a2a35;color:#ffc2cc;border-radius:6px;font-size:12px;padding:0 8px;margin-inline-start:8px}
