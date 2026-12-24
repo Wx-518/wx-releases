@@ -28,9 +28,9 @@ main{flex:1;min-block-size:0;display:flex}main>section{flex:1;min-inline-size:0}
 .row:hover,.row:focus-within{background:var(--panel)}
 .row .main{flex:1;min-inline-size:0;font-size:15px}
 .row time{color:var(--mute);font-size:12px;flex:none;margin-block-start:4px}
-.row .tools{position:absolute;inset-inline-end:6px;inset-block-start:-11px;display:flex;gap:2px;background:var(--up);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.5);opacity:0;pointer-events:none;z-index:6}
+.row .tools{position:absolute;inset-inline-end:6px;inset-block-start:-15px;display:flex;gap:1px;background:var(--up);border:1px solid var(--line);border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.5);opacity:0;pointer-events:none;z-index:6}
 .row:hover .tools,.row:focus-within .tools{opacity:1;pointer-events:auto}
-.tools button{background:none;padding:3px 9px;font-size:13px;display:flex;align-items:center;gap:5px}.tools button:hover{background:#454c72}.tools svg{inline-size:13px;block-size:13px;fill:currentColor}
+.tools button{background:none;padding:5px 8px;border-radius:7px;display:flex;align-items:center;justify-content:center}.tools button:hover{background:#454c72}.tools svg{inline-size:15px;block-size:15px;fill:currentColor}
 .why{display:inline-block;background:#4a2a35;color:#ffc2cc;border-radius:6px;font-size:12px;padding:0 8px;margin-inline-start:8px}
 .row.money{background:#3a3020}.row .t2{color:#ffe3ac}.val{color:var(--gold);font-weight:600;margin-inline:4px}
 #jump{position:absolute;inset-block-end:18px;inset-inline-start:50%;transform:translateX(50%);background:#e9ebf8;color:#191c2c;font-weight:600}
