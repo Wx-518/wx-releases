@@ -19,6 +19,7 @@
   <div class="feedwrap">
     <div class="bar">
       <div class="seg" id="tabs" role="group" aria-label="عرض"><button data-t="all">الكل</button><button data-t="tiktok">تيك توك</button><button data-t="kick">كيك</button><button data-t="twitch">تويتش</button><button data-t="hidden">المحجوب <b id="hc">0</b></button></div>
+      <input id="feedsearch" type="search" placeholder="بحث في الشات…" aria-label="بحث في الشات" autocomplete="off">
       <span class="grow"></span><button id="pop" class="pri" title="نافذة شفافة تطفو فوق اللعبة لمتابعة الشات أثناء اللعب">نافذة عائمة فوق اللعبة</button>
       <button id="demo" aria-pressed="false">تشغيل التجربة</button><button id="clear">مسح الشات</button>
     </div>
@@ -123,6 +124,9 @@
     <h2>الخصوصية</h2>
     <label class="sw"><input type="checkbox" data-k="telemetry.consent"><span>مشاركة إحصائيات مجهولة لتحسين الاستقرار</span></label>
     <small>اختياري ومعطّل افتراضياً. يُرسَل فقط: إصدار البرنامج والمنصّة وحالة الاتصال وأخطاء التعطّل. لا يُرسَل أي محتوى شات أو أسماء مستخدمين أو بياناتك. تقدر توقفه في أي وقت.</small>
+    <h2>النسخ الاحتياطي للإعدادات</h2>
+    <div class="seg" style="gap:8px"><button id="expcfg" type="button">تصدير الإعدادات</button><button id="impcfg" type="button">استيراد الإعدادات</button><input id="impfile" type="file" accept="application/json,.json" hidden></div>
+    <small>احفظ نسخة من إعداداتك كملف، واستعدها لاحقاً أو على جهاز آخر. لا تتضمّن النسخة أي مفاتيح سرية.</small>
   </div>
   <div class="col">
     <h2>معاينة</h2>
