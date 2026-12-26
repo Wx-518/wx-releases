@@ -162,14 +162,15 @@ body.light .act.money .d{color:#8a5d0a}
 .ac-head h2{margin:0;font-size:18px}
 .ac-badge{font-size:12.5px;font-weight:700;padding:3px 11px;border-radius:20px;background:var(--up);color:#cfd4ef}
 .ac-badge.ok{background:#1e3a2b;color:#8fe9bf}.ac-badge.warn{background:#4a3a24;color:#ffcf99}.ac-badge.bad{background:#4a2330;color:#ffc2cc}
+/* §4 v2.4.16: عمود واحد افتراضاً (كل حقل بعرض البطاقة كاملاً فلا يتزاحم/يُقص)؛ عمودان فقط في بطاقة الاشتراك العريضة */
 .ac-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-@media (min-width:460px){.ac-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:620px){#subbox .ac-grid{grid-template-columns:repeat(2,1fr)}}
 .ac-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);padding:9px 12px;min-block-size:40px}
 .ac-l{color:var(--mute);font-size:13px}
-.ac-v{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;text-align:end;word-break:break-word}
+.ac-v{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;text-align:end;overflow-wrap:anywhere;word-break:normal}
 /* §4 v2.4.15: لا نقصّ المعرّفات — تلتفّ كاملةً لتُقرأ، مع بقاء زر النسخ بجانبها */
 .ac-vwrap{display:inline-flex;align-items:center;gap:8px;min-inline-size:0;flex-wrap:wrap;justify-content:flex-end}
-.ac-vwrap .ac-v{white-space:normal;word-break:break-all;max-inline-size:none}
+.ac-vwrap .ac-v{white-space:normal;overflow-wrap:anywhere;word-break:normal;max-inline-size:none}
 /* §4: نوافذ ضيّقة جداً — الصف يصير عمودياً فلا يتزاحم المعرّف الطويل مع تسميته */
 @media (max-width:360px){.ac-row{flex-direction:column;align-items:flex-start;gap:4px}.ac-v{text-align:start}.ac-vwrap{justify-content:flex-start}}
 .ac-copy{background:var(--up);color:var(--text);font-size:12px;padding:4px 10px;border-radius:7px;flex:none}

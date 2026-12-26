@@ -1,65 +1,22 @@
 {
   "name": "wx-live-chat",
-  "version": "2.4.15",
+  "version": "2.4.16",
   "private": true,
   "type": "module",
   "main": "main.js",
   "scripts": {
-    "dist": "electron-builder --win --publish always"
+    "start": "node server.js",
+    "test": "node --test \"test/*.test.js\""
   },
   "dependencies": {
     "tiktok-live-connector": "2.4.0",
-    "ws": "^8.23.2",
-    "electron-updater": "^6.3.9"
+    "ws": "^8.23.2"
   },
   "engines": {
     "node": ">=20"
   },
   "productName": "WX Live Chat",
   "description": "TikTok, Kick and Twitch live chat in one place",
-  "author": {
-    "name": "WX"
-  },
-  "license": "UNLICENSED",
-  "devDependencies": {
-    "electron": "45.8.2",
-    "electron-builder": "^25.1.8"
-  },
-  "build": {
-    "appId": "com.wx.livechat",
-    "productName": "WX Live Chat",
-    "icon": "build/icon.ico",
-    "files": [
-      "main.js",
-      "preload.cjs",
-      "server.js",
-      "lib/**/*",
-      "public/**/*",
-      "!**/*.map"
-    ],
-    "extraMetadata": {
-      "main": "main.js"
-    },
-    "win": {
-      "target": [
-        "nsis"
-      ],
-      "icon": "build/icon.ico"
-    },
-    "nsis": {
-      "oneClick": false,
-      "perMachine": false,
-      "allowToChangeInstallationDirectory": true,
-      "artifactName": "WXLiveChat-Setup-${version}.${ext}",
-      "shortcutName": "WX Live Chat"
-    },
-    "publish": [
-      {
-        "provider": "github",
-        "owner": "Wx-518",
-        "repo": "wx-releases",
-        "releaseType": "draft"
-      }
-    ]
-  }
+  "author": "WX",
+  "license": "UNLICENSED"
 }
