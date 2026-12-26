@@ -1,4 +1,6 @@
-:root{--bg:#191c2c;--panel:#212539;--up:#2c314a;--line:#383e5b;--text:#eef0f9;--mute:#a4abc8;color-scheme:dark}
+:root{--bg:#191c2c;--panel:#212539;--up:#2c314a;--line:#383e5b;--text:#eef0f9;--mute:#a4abc8;--gold:#f3c969;
+  /* حالات الاتصال الموحّدة: أخضر=بث حيّ، برتقالي=بانتظار البث، أصفر=جارٍ الاتصال/إعادة، رمادي=غير متصل، أحمر=خطأ */
+  --live:#7be3b0;--wait:#ff9d4d;--conn:#ffd24d;--err:#ff7d6e;--gray:#6b7190;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0;block-size:100%}
 body{background:var(--bg);color:var(--text);font:400 15px/1.6 "Readex Pro","Segoe UI",Tahoma,sans-serif;display:flex;flex-direction:column}
 [hidden]{display:none!important}
@@ -39,7 +41,7 @@ main{flex:1;min-block-size:0;display:flex}main>section{flex:1;min-inline-size:0}
 aside{background:var(--panel);display:flex;flex-direction:column;min-block-size:0}
 #cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-block-end:1px solid var(--line)}
 .card{background:var(--panel);padding:12px 12px;min-inline-size:0}.card .h{display:flex;gap:7px;align-items:center}.card .big{font-size:26px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums}.card small{display:block}
-.dot{inline-size:9px;block-size:9px;border-radius:50%;background:#6b7190;margin-inline-start:auto}.dot.on{background:#7be3b0}.dot.connecting,.dot.waiting,.dot.retry{background:var(--gold)}.dot.error,.dot.blocked{background:#ff7d6e}
+.dot{inline-size:9px;block-size:9px;border-radius:50%;background:var(--gray);margin-inline-start:auto}.dot.on{background:var(--live)}.dot.waiting{background:var(--wait)}.dot.connecting,.dot.retry{background:var(--conn)}.dot.error,.dot.blocked{background:var(--err)}
 .acthead{padding:12px 16px 8px;display:grid;gap:8px}.acthead .seg{background:var(--bg)}.acthead .seg button{flex:1;padding-inline:6px}
 #acts{flex:1;overflow-y:auto;padding:0 8px 12px}
 .act{display:grid;grid-template-columns:34px 1fr auto;gap:0 10px;align-items:center;padding:7px 8px;border-radius:8px}
@@ -59,7 +61,7 @@ aside{background:var(--panel);display:flex;flex-direction:column;min-block-size:
 .url{display:grid;grid-template-columns:1fr auto;gap:3px 8px;align-items:center}.url span,.url small{grid-column:1/3}.url code{background:#161927;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:14px Consolas,monospace;overflow:auto;white-space:nowrap}
 .tests,.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .prev{block-size:min(560px,62vh);border-radius:10px;overflow:hidden;background:linear-gradient(#5f7f8f,#3c5a52 55%,#6b5a3c 55%,#4b3f2c)}.prev iframe{inline-size:100%;block-size:100%;border:0;color-scheme:normal}
-.card .logo,.act .logo{font-size:15px}.acc h2{display:flex;gap:8px;align-items:center;font-size:19px}.acc form{display:grid;gap:10px}.st{color:var(--mute)}.st.on{color:#8fe9bf}.st.error,.st.blocked{color:#ffb3a7}.st.retry,.st.waiting,.st.connecting{color:#ffd88f}
+.card .logo,.act .logo{font-size:15px}.acc h2{display:flex;gap:8px;align-items:center;font-size:19px}.acc form{display:grid;gap:10px}.st{color:var(--mute)}.st.on{color:#8fe9bf}.st.error,.st.blocked{color:#ffb3a7}.st.waiting{color:#ffbe82}.st.retry,.st.connecting{color:#ffe08a}
 details{border-block-start:1px solid var(--line);padding-block-start:10px}summary{cursor:pointer}details>*+*{margin-block-start:10px}ol{padding-inline-start:20px;margin-block-end:0}
 .logoset{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-block-start:1px solid var(--line);padding-block-start:12px}.logoset .logo{font-size:22px}.logoset label{background:var(--up);border-radius:8px;padding:6px 14px;cursor:pointer}.logoset label:focus-within{outline:2px solid #aeb8ff}.logoset input{position:absolute;opacity:0;inline-size:1px!important;padding:0!important}
 #toast{position:fixed;inset-block-end:22px;inset-inline-start:22px;background:#e9ebf8;color:#191c2c;border-radius:10px;padding:10px 18px;max-inline-size:44ch;z-index:9}#toast.error{background:#ffd0c8}
@@ -153,18 +155,37 @@ body.light .act .d,body.light .act{color:#1b1e2b}
 body.light .row .t2{color:#8a5d0a}
 body.light .act.money .d{color:#8a5d0a}
 
-/* صندوق حالة الاشتراك في تبويب الحسابات */
-#subbox{border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-#subbox h2{margin:0}
-#subbox .sub-st{font-size:15px;font-weight:700;padding:4px 12px;border-radius:20px;background:var(--up);color:#cfd4ef}
-#subbox .sub-st.ok{background:#1e3a2b;color:#8fe9bf}
-#subbox .sub-st.warn{background:#4a2a35;color:#ffc2cc}
-#subbox .sub-st.bad{background:#4a2330;color:#ffc2cc}
-#subbox .sub-rem{margin:0;color:var(--muted);font-size:14px}
-#subbox .g-buy{margin-block-start:4px}
-body.light #subbox .sub-st{color:#2c314a}
-body.light #subbox .sub-st.ok{background:#e2f6ec;color:#1f7a4d}
-body.light #subbox .sub-st.bad{background:#fde4ea;color:#a3234a}
+/* بطاقات الحسابات الموحّدة (v2.4.14): اشتراك + جهاز + دعم */
+.acccard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;align-content:start}
+.acccard[hidden]{display:none}
+.ac-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ac-head h2{margin:0;font-size:18px}
+.ac-badge{font-size:12.5px;font-weight:700;padding:3px 11px;border-radius:20px;background:var(--up);color:#cfd4ef}
+.ac-badge.ok{background:#1e3a2b;color:#8fe9bf}.ac-badge.warn{background:#4a3a24;color:#ffcf99}.ac-badge.bad{background:#4a2330;color:#ffc2cc}
+.ac-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+@media (min-width:460px){.ac-grid{grid-template-columns:repeat(2,1fr)}}
+.ac-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);padding:9px 12px;min-block-size:40px}
+.ac-l{color:var(--mute);font-size:13px}
+.ac-v{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;text-align:end;word-break:break-word}
+.ac-vwrap{display:inline-flex;align-items:center;gap:8px;min-inline-size:0}
+.ac-vwrap .ac-v{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-inline-size:18ch}
+.ac-copy{background:var(--up);color:var(--text);font-size:12px;padding:4px 10px;border-radius:7px;flex:none}
+.ac-copy:disabled{opacity:.5;cursor:default}
+.ac-pill{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:14px;background:var(--up);color:#cfd4ef}
+.ac-pill.ok{background:#1e3a2b;color:#8fe9bf}.ac-pill.warn{background:#4a3a24;color:#ffcf99}.ac-pill.bad{background:#4a2330;color:#ffc2cc}
+.ac-bar{block-size:8px;border-radius:6px;background:var(--up);overflow:hidden}
+.ac-bar i{display:block;block-size:100%;background:linear-gradient(90deg,#5b8cff,#7be3b0);border-radius:6px;transition:inline-size .4s}
+.ac-bar i.warn{background:linear-gradient(90deg,#ff9d4d,#ff7d6e)}
+.ac-actions{display:flex;gap:10px;flex-wrap:wrap}
+.ac-lic{display:flex;flex-direction:column;gap:8px;background:var(--up);border-radius:10px;padding:12px}
+.ac-lic .g-key{display:flex;gap:8px}.ac-lic input{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;letter-spacing:1px}
+.ac-links{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.ac-link{color:#9db2ff;text-decoration:none;font-weight:600}.ac-link:hover{text-decoration:underline}
+body.light .ac-badge,body.light .ac-pill{color:#2c314a}
+body.light .ac-badge.ok,body.light .ac-pill.ok{background:#e2f6ec;color:#1f7a4d}
+body.light .ac-badge.bad,body.light .ac-pill.bad{background:#fde4ea;color:#a3234a}
+body.light .ac-badge.warn,body.light .ac-pill.warn{background:#fdeede;color:#9a5a12}
+body.light .ac-link{color:#4a52f0}
 
 /* #2 الثيم النهاري: مفتاح التبديل ON بأزرق فاتح واضح */
 body.light .sw input:checked,body.light #matrix input:checked{background:#5b8cff}
@@ -187,7 +208,12 @@ body.light .sw input:checked,body.light #matrix input:checked{background:#5b8cff
 body.light .cl-overlay{background:rgba(20,24,40,.45)}
 
 /* شريط فك قفل النافذة العائمة (يظهر في الواجهة الرئيسية عند القفل) */
-.lockbar{position:fixed;inset-block-start:0;inset-inline:0;z-index:60;background:linear-gradient(90deg,#d64545,#ff7d6e);color:#fff;display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 16px;font-size:14px;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-.lockbar[hidden]{display:none}
-.lockbar button{background:#fff;color:#8a1f1f;border:0;border-radius:8px;padding:6px 18px;font-weight:700;cursor:pointer}
-.lockbar button:hover{background:#ffe8e3}
+/* §3 مؤشر قفل صغير بجانب زر النافذة العائمة — لا يغطّي القائمة */
+.lockchip{display:inline-flex;align-items:center;gap:9px;background:var(--up);border:1px solid var(--err);border-radius:10px;padding:5px 7px 5px 12px;font-size:13px;font-weight:600;color:var(--text);white-space:nowrap}
+.lockchip[hidden]{display:none}
+.lockchip .lk-dot{inline-size:9px;block-size:9px;border-radius:50%;background:var(--err);flex:none;animation:lkpulse 1.6s ease-in-out infinite}
+.lockchip .lk-t{color:#ffbbb0}
+.lockchip .lk-btn{padding:4px 12px;font-size:13px}
+@keyframes lkpulse{0%,100%{opacity:1}50%{opacity:.45}}
+body.light .lockchip{background:#fff;border-color:#f0a79c}body.light .lockchip .lk-t{color:#b03a2b}
+@media (max-width:560px){.lockchip .lk-t{display:none}}
