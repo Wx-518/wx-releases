@@ -167,8 +167,11 @@ body.light .act.money .d{color:#8a5d0a}
 .ac-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);padding:9px 12px;min-block-size:40px}
 .ac-l{color:var(--mute);font-size:13px}
 .ac-v{font-weight:600;font-size:14px;font-variant-numeric:tabular-nums;text-align:end;word-break:break-word}
-.ac-vwrap{display:inline-flex;align-items:center;gap:8px;min-inline-size:0}
-.ac-vwrap .ac-v{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-inline-size:18ch}
+/* §4 v2.4.15: لا نقصّ المعرّفات — تلتفّ كاملةً لتُقرأ، مع بقاء زر النسخ بجانبها */
+.ac-vwrap{display:inline-flex;align-items:center;gap:8px;min-inline-size:0;flex-wrap:wrap;justify-content:flex-end}
+.ac-vwrap .ac-v{white-space:normal;word-break:break-all;max-inline-size:none}
+/* §4: نوافذ ضيّقة جداً — الصف يصير عمودياً فلا يتزاحم المعرّف الطويل مع تسميته */
+@media (max-width:360px){.ac-row{flex-direction:column;align-items:flex-start;gap:4px}.ac-v{text-align:start}.ac-vwrap{justify-content:flex-start}}
 .ac-copy{background:var(--up);color:var(--text);font-size:12px;padding:4px 10px;border-radius:7px;flex:none}
 .ac-copy:disabled{opacity:.5;cursor:default}
 .ac-pill{font-size:12.5px;font-weight:700;padding:2px 10px;border-radius:14px;background:var(--up);color:#cfd4ef}

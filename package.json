@@ -1,6 +1,6 @@
 {
   "name": "wx-live-chat",
-  "version": "2.4.14",
+  "version": "2.4.15",
   "private": true,
   "type": "module",
   "main": "main.js",
