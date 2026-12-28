@@ -221,3 +221,8 @@ body.light .cl-overlay{background:rgba(20,24,40,.45)}
 @keyframes lkpulse{0%,100%{opacity:1}50%{opacity:.45}}
 body.light .lockchip{background:#fff;border-color:#f0a79c}body.light .lockchip .lk-t{color:#b03a2b}
 @media (max-width:560px){.lockchip .lk-t{display:none}}
+
+.myaccount{font:inherit;font-size:13px;font-weight:700;color:inherit;text-decoration:none;border:1px solid currentColor;border-radius:8px;padding:5px 12px;white-space:nowrap;opacity:.85}.myaccount:hover{opacity:1}
+header nav button{white-space:nowrap}header{flex-wrap:wrap}@media(max-width:1300px){header{gap:6px 12px}}
+.netbar{position:fixed;inset-block-end:10px;inset-inline:10px;z-index:40;margin:auto;max-width:520px;background:#4a3310;color:#ffd89a;border-radius:10px;padding:8px 14px;text-align:center;font-size:13px}.netbar[hidden]{display:none}
+.g-lead{margin:0 0 4px;line-height:1.7}.g-plans{display:flex;gap:8px}.g-plan{flex:1;display:grid;gap:2px;border:1px solid #3a3f5c;border-radius:10px;padding:10px;text-align:center}.g-plan span{font-size:18px}
