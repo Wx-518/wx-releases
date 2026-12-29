@@ -8,9 +8,9 @@
     "dist": "electron-builder --win --publish always"
   },
   "dependencies": {
+    "electron-updater": "6.8.11",
     "tiktok-live-connector": "2.4.0",
-    "ws": "^8.23.2",
-    "electron-updater": "^6.3.9"
+    "ws": "^8.23.2"
   },
   "engines": {
     "node": ">=20"
@@ -23,7 +23,7 @@
   "license": "UNLICENSED",
   "devDependencies": {
     "electron": "45.8.2",
-    "electron-builder": "^25.1.8"
+    "electron-builder": "26.18.0"
   },
   "build": {
     "appId": "com.wx.livechat",
@@ -61,5 +61,11 @@
         "releaseType": "release"
       }
     ]
+  },
+  "overrides": {
+    "semver@7": "7.8.6",
+    "minimatch@9": "11.0.31",
+    "minimatch@10": "11.0.31",
+    "tar@7": "8.2.3"
   }
 }
