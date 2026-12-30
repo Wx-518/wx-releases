@@ -3,6 +3,7 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+# أقل صلاحية ممكنة: contents:write مطلوبة فقط لنشر الإصدار ورفع الأصول. لا صلاحيات أخرى.
 permissions:
   contents: write
 jobs:
@@ -17,3 +18,25 @@ jobs:
       - run: npx electron-builder --win --publish always
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # بصمات SHA-256 لملفات الإصدار (لا تُغني عن التوقيع الرقمي الموثوق، لكنها تتيح التحقق من السلامة)
+      - name: Generate SHA-256 checksums
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem dist/*.exe
+          $lines = foreach ($f in $files) { (Get-FileHash $f.FullName -Algorithm SHA256).Hash.ToLower() + "  " + $f.Name }
+          $lines | Out-File -Encoding ascii SHA256SUMS.txt
+          Get-Content SHA256SUMS.txt
+      # رفع ملف البصمات إلى الإصدار (عند دفع وسم فقط — الإصدار موجود حينها)
+      - name: Attach checksums to release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: pwsh
+        run: gh release upload $env:GITHUB_REF_NAME SHA256SUMS.txt --clobber
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # إتاحة البصمات كـartifact أيضاً (للتشغيل اليدوي بلا وسم)
+      - name: Upload checksums artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SHA256SUMS
+          path: SHA256SUMS.txt
+          if-no-files-found: warn
